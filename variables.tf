@@ -13,6 +13,10 @@ Optional:
             - key (required)
             - value (required)
         - cluster_arn (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -28,6 +32,11 @@ EOT
       })))
       cluster_arn = string
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
